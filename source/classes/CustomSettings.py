@@ -266,6 +266,11 @@ class CustomSettings(object):
     def get_prices(self, player):
         return self.get_attribute_by_player_composite('prices', player)
 
+    def get_prizes(self, player):
+        if 'prizes' in self.file_source and player in self.file_source['prizes']:
+            return self.file_source['prizes'][player]
+        return None
+
     def get_advanced_placements(self):
         if 'advanced_placements' in self.file_source:
             return self.file_source['advanced_placements']
@@ -560,14 +565,18 @@ class CustomSettings(object):
         self.world_rep['meta']['seed'] = world.seed
         self.world_rep['bosses'] = bosses = {}
         self.world_rep['medallions'] = medallions = {}
+        self.world_rep['prizes'] = prizes = {}
         for p in self.player_range:
             bosses[p] = {}
             medallions[p] = {}
+            prizes[p] = {}
         for dungeon in world.dungeons:
             for level, boss in dungeon.bosses.items():
                 location = dungeon.name if level is None else f'{dungeon.name} ({level})'
                 if boss and 'Agahnim' not in boss.name:
                     bosses[dungeon.player][location] = boss.name
+            if dungeon.prize:
+                prizes[dungeon.player][dungeon.name] = dungeon.prize.name
         for p, req_medals in world.required_medallions.items():
             medallions[p]['Misery Mire'] = req_medals[0]
             medallions[p]['Turtle Rock'] = req_medals[1]
