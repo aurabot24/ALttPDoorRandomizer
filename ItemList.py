@@ -805,8 +805,8 @@ def fill_prizes(world, attempts=15):
 
         for attempt in range(attempts):
             try:
-                if world.customizer and world.customizer.get_prizes(player):
-                    custom_prizes = world.customizer.get_prizes(player)
+                if world.customizer and world.customizer.get_prizes():
+                    custom_prizes = world.customizer.get_prizes()
                     prizepool = []
                     prize_locs = []
                     for prize_name in custom_prizes.values():
