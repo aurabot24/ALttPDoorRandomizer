@@ -540,8 +540,13 @@ class CustomSettings(object):
             settings_dict[p]['beemizer'] = world.beemizer[p]
             settings_dict[p]['aga_randomness'] = world.aga_randomness[p]
             settings_dict[p]['money_balance'] = world.money_balance[p]
+            settings_dict[p]['bosses_ganon'] = world.bosses_ganon[p]
+            settings_dict[p]['bosshunt_include_agas'] = world.bosshunt_include_agas[p]
             settings_dict[p]['crystal_book'] = world.crystal_book[p]
+            settings_dict[p]['extra_keys'] = world.extra_keys[p]
             settings_dict[p]['free_lamp_cone'] = world.free_lamp_cone[p]
+            settings_dict[p]['ganon_item'] = world.ganon_item[p]
+            settings_dict[p]['require_ganon_item'] = world.require_ganon_item[p]
             if world.precollected_items:
                 start_inv[p] = []
         for item in world.precollected_items:
