@@ -568,7 +568,8 @@ def randomize_enemies(world, player):
                 room_map = data_tables.uw_enemy_table.room_map[room_id]
                 for i, sprite_id in custom_uw[room_id].items():
                     if sprite_id in sprite_translation:  # Should only be enemy sprites we care about
-                        sprite = room_map[int(i)]
+                        # Might need to adjust the index if the Blind Maiden isn't in the slot data
+                        sprite = room_map[int(i)] if not (room_id == 0x45 and len(room_map) == len(custom_uw[room_id]) + 1) else room_map[int(i) + 1]
                         if sprite.kind == EnemySprite.Wallmaster:
                             sprite.sub_type = 0x00
                         sprite.kind = sprite_translation[sprite_id]
