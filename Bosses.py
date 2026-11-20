@@ -250,7 +250,7 @@ def place_bosses(world, player):
                 if can_place_boss(world, player, boss, location, level):
                     loc_text = location + (' ('+level+')' if level else '')
                     place_boss(boss, level, location, loc_text, world, player)
-                    boss_locations.remove([location, level])
+                    boss_locations.remove([location if not level else "Ganons Tower", level])
                     used_bosses.append((boss, level))
 
     # temporary hack for swordless kholdstare:
