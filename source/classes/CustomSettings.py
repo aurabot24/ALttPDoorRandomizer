@@ -746,16 +746,26 @@ class CustomSettings(object):
                         if door.dest.dest == door:
                             door_value = door.dest.name
                             skip.add(door.dest)
-                            if door.name in door_kinds:
-                                door_value = {'dest': door_value, 'type': door_kinds[door.name]}
-                            if door.name not in door_kinds and door.dest.name in door_kinds:
-                                # tricky swap thing
-                                door_value = {'dest': door.name, 'type': door_kinds[door.dest.name]}
-                                door = door.dest  # this is weird
-                        elif door.name in door_kinds:
-                            door_value = {'dest': door.dest.name, 'one-way': True, 'type':  door_kinds[door.name]}
+                            for door_kind in door_kinds:
+                                # door_kind is a door name, possibly followed by its dungeon, e.g. "TR Hub NE (Eastern Palace)"
+                                if door_kind.startswith(door.name):
+                                    door_value = {'dest': door_value, 'type': door_kinds[door_kind]}
+                                elif door_kind.startswith(door.dest.name):
+                                    # tricky swap thing
+                                    door_value = {'dest': door.name, 'type': door_kinds[door_kind]}
+                                    door = door.dest  # this is weird
                         else:
-                            door_value = {'dest': door.dest.name, 'one-way': True}
+                            found_door = False
+                            for door_kind in door_kinds:
+                                # door_kind is a door name, possibly followed by its dungeon, e.g. "TR Hub NE (Eastern Palace)"
+                                if door_kind.startswith(door.name):
+                                    door_value = {'dest': door.dest.name, 'one-way': True, 'type':  door_kinds[door.name]}
+                                    found_door = True
+                                    break
+
+                            if not found_door:
+                                door_value = {'dest': door.dest.name, 'one-way': True}
+
                         door_map[door.name] = door_value
             key_rules, chest_counting = {}, False
             for key_logic in world.key_logic.get(p, {}).values():
